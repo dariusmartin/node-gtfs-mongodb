@@ -97,12 +97,9 @@ describe('lib/import.js', function () {
     });
 
     for (const model of models) {
-      it(`should import the same number of ${model.filenameBase}`, done => {
-        model.model.collection.estimatedDocumentCount({}, (err, result) => {
-          should.not.exist(err);
-          result.should.equal(countData[model.filenameBase]);
-          done();
-        });
+      it(`should import the same number of ${model.filenameBase}`, async () => {
+        const result = await model.model.collection.estimatedDocumentCount({});
+        result.should.equal(countData[model.filenameBase]);
       });
     }
   });

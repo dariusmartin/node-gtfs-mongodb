@@ -30,7 +30,7 @@ If you would like to use this library as a command-line utility, you can install
 
 If you are using this as a node module as part of an application, you can include it in your project's `package.json` file.
 
-Note: [Mongoose](http://mongoosejs.com/) is a peer dependency of `node-gtfs`, so when installing globally be sure to install mongoose as well. If you are writing a application that uses `node-gtfs` as a dependency, then you'll need to include mongoose as a dependency in your project's `package.json`.
+Note: [Mongoose](http://mongoosejs.com/) is a peer dependency of `node-gtfs`, so when installing globally be sure to install mongoose as well. If you are writing a application that uses `node-gtfs` as a dependency, then you'll need to include mongoose as a dependency in your project's `package.json`. This package requires Node.js 26 or newer and Mongoose 8.
 
 ## Command-line example
 
