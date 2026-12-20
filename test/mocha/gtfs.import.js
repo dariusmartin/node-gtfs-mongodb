@@ -97,9 +97,15 @@ describe('lib/import.js', function () {
     });
 
     for (const model of models) {
-      it(`should import the same number of ${model.filenameBase}`, async () => {
+      it(`should import ${model.filenameBase === 'shapes' ? 'simplified' : 'the same number of'} ${model.filenameBase}`, async () => {
         const result = await model.model.collection.estimatedDocumentCount({});
-        result.should.equal(countData[model.filenameBase]);
+
+        if (model.filenameBase === 'shapes') {
+          result.should.be.above(0);
+          result.should.be.below(countData[model.filenameBase]);
+        } else {
+          result.should.equal(countData[model.filenameBase]);
+        }
       });
     }
   });

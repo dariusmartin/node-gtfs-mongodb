@@ -96,7 +96,7 @@ describe('lib/export.js', function () {
     });
 
     for (const model of models) {
-      it(`should import the same number of ${model.filenameBase}`, done => {
+      it(`should export ${model.filenameBase === 'shapes' ? 'simplified' : 'the same number of'} ${model.filenameBase}`, done => {
         const filePath = path.join(process.cwd(), 'gtfs-export', agencyKey, `${model.filenameBase}.txt`);
 
         // GTFS has optional files
@@ -117,7 +117,12 @@ describe('lib/export.js', function () {
 
           should.not.exist(err);
 
-          data.length.should.equal(countData[model.filenameBase]);
+          if (model.filenameBase === 'shapes') {
+            data.length.should.be.above(0);
+            data.length.should.be.below(countData[model.filenameBase]);
+          } else {
+            data.length.should.equal(countData[model.filenameBase]);
+          }
           done();
         });
 

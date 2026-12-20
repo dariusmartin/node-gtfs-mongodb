@@ -85,7 +85,7 @@ describe('gtfs.getShapes():', () => {
     shapes.should.have.length(1);
 
     const shape = shapes[0];
-    shape.should.have.length(114);
+    shape.should.have.length(36);
     shape[0].shape_id.should.equal('cal_tam_sj');
     shape.should.not.have.any.keys('_id');
   });

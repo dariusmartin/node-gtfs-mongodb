@@ -1,5 +1,6 @@
 {
   "mongoUrl": "mongodb://localhost:27017/gtfs",
+  "shapeSimplifyToleranceMeters": 1,
   "csvOptions": {
     "skip_lines_with_error": true
   },

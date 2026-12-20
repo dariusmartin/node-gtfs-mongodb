@@ -15,6 +15,10 @@ const { argv } = require('yargs')
     describe: 'Don’t delete existing data for `agency_key` on import',
     type: 'boolean',
     default: false
+  })
+  .option('shapeSimplifyToleranceMeters', {
+    describe: 'Douglas-Peucker tolerance in meters for shapes.txt. Defaults to 1. Use 0 to keep original points.',
+    type: 'number'
   });
 
 const fileUtils = require('../lib/file-utils');

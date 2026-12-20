@@ -26,15 +26,17 @@ The [GTFS-to-chart](https://github.com/blinktaginc/gtfs-to-chart) app generates 
 
 If you would like to use this library as a command-line utility, you can install it globally directly from [npm](https://npmjs.org):
 
-    npm install gtfs mongoose -g
+    npm install gtfs mongoose @turf/turf -g
 
 If you are using this as a node module as part of an application, you can include it in your project's `package.json` file.
 
 Note: [Mongoose](http://mongoosejs.com/) is a peer dependency of `node-gtfs`, so when installing globally be sure to install mongoose as well. If you are writing a application that uses `node-gtfs` as a dependency, then you'll need to include mongoose as a dependency in your project's `package.json`. This package requires Node.js 26 or newer and Mongoose 8.
 
+[`@turf/turf`](https://turfjs.org/) is also a peer dependency, used to simplify `shapes.txt` during import. Install it when importing GTFS shapes. Query-only usage does not need Turf. To keep original shape points, set `shapeSimplifyToleranceMeters` to `0`.
+
 ## Command-line example
 
-    gtfs-import [--configPath /path/to/your/custom-config.json] [--skipDelete]
+    gtfs-import [--configPath /path/to/your/custom-config.json] [--skipDelete] [--shapeSimplifyToleranceMeters 1]
 
     gtfs-export [--configPath /path/to/your/custom-config.json]
 
@@ -71,6 +73,7 @@ Copy `config-sample.json` to `config.json` and then add your projects configurat
 | [`mongoUrl`](#mongoUrl) | string | The URL of the MongoDB database to import to. |
 | [`verbose`](#verbose) | boolean | Whether or not to print output to the console. |
 | [`skipDelete`](#skipDelete) | boolean | Whether or not to skip deleting existing data from the database. |
+| [`shapeSimplifyToleranceMeters`](#shapeSimplifyToleranceMeters) | number | Douglas-Peucker tolerance in meters applied to `shapes.txt` before insert. Defaults to `1`. Use `0` to keep original points. |
 
 ### agencies
 
@@ -249,6 +252,36 @@ If you don't want the import script to delete all existing data from the databas
 }
 ```
 
+### shapeSimplifyToleranceMeters
+
+{Number} Simplify each shape with Douglas-Peucker before inserting it into MongoDB. The value is a tolerance in meters. Defaults to `1`.
+
+The importer groups points by `shape_id`, keeps the first and last point of each shape, and preserves original coordinates, `shape_id` and `shape_dist_traveled`. If `shapes.txt` is not grouped by `shape_id`, every shape is buffered before simplification.
+
+Set the option on the import config, or override it per agency:
+
+```
+{
+  "mongoUrl": "mongodb://localhost:27017/gtfs",
+  "shapeSimplifyToleranceMeters": 1,
+  "agencies": [
+    {
+      "agency_key": "localAgency",
+      "path": "/path/to/the/unzipped/gtfs/",
+      "shapeSimplifyToleranceMeters": 5
+    }
+  ]
+}
+```
+
+Use `0` to import the original shape points:
+
+```
+{
+  "shapeSimplifyToleranceMeters": 0
+}
+```
+
 ## `gtfs-import` Script
 
 The `gtfs-import` script reads from a JSON configuration file and imports the GTFS files specified to a MongoDB database. [Read more on setting up your configuration file](#configuration).
@@ -273,6 +306,12 @@ By default, it will look for a `config.json` file in the project root. To specif
 By default, the import script will delete any existing data with the same `agency_key` from your database. If you don't want this to happen, pass the `--skipDelete` flag
 
     gtfs-import --skipDelete
+
+#### Shape simplification tolerance
+By default, shapes are simplified with a 1 meter Douglas-Peucker tolerance before insert. Pass a different meter value, or `0` to keep original points.
+
+    gtfs-import --shapeSimplifyToleranceMeters 5
+    gtfs-import --shapeSimplifyToleranceMeters 0
 
 #### Specify path to config JSON file
 You can specify the path to a config file to be used by the import script.

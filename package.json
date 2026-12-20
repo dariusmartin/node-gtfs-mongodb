@@ -1,7 +1,7 @@
 {
   "name": "gtfs",
   "description": "Import GTFS transit data into MongoDB and query routes, stops, times, fares and more",
-  "version": "1.16.7",
+  "version": "1.17.0",
   "keywords": [
     "transit",
     "gtfs",
@@ -60,9 +60,16 @@
     "yargs": "^17.7.3"
   },
   "peerDependencies": {
+    "@turf/turf": "^7",
     "mongoose": "^8"
   },
+  "peerDependenciesMeta": {
+    "@turf/turf": {
+      "optional": true
+    }
+  },
   "devDependencies": {
+    "@turf/turf": "^7.5.1",
     "mocha": "^12.0.3",
     "mongoose": "^8",
     "should": "^13.2.3",
