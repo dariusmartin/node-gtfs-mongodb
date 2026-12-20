@@ -13,8 +13,7 @@ const Shape = mongoose.model('Shape', new mongoose.Schema({
   },
   shape_id: {
     type: String,
-    required: true,
-    index: true
+    required: true
   },
   shape_pt_lat: {
     type: Number,
@@ -29,8 +28,7 @@ const Shape = mongoose.model('Shape', new mongoose.Schema({
     max: 180
   },
   loc: {
-    type: [Number],
-    index: '2dsphere'
+    type: [Number]
   },
   shape_pt_sequence: {
     type: Number,

@@ -13,8 +13,7 @@ const StopTime = mongoose.model('StopTime', new mongoose.Schema({
   },
   trip_id: {
     type: String,
-    required: true,
-    index: true
+    required: true
   },
   arrival_time: {
     type: String
@@ -30,8 +29,7 @@ const StopTime = mongoose.model('StopTime', new mongoose.Schema({
   },
   stop_id: {
     type: String,
-    required: true,
-    index: true
+    required: true
   },
   stop_sequence: {
     type: Number,

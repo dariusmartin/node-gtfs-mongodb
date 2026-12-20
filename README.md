@@ -150,20 +150,6 @@ API along with your API token.
 }
 ```
 
-* Optionally specify a proj4 projection string to correct poorly formed coordinates in the GTFS file
-
-```
-{
-  "agencies": [
-    {
-      "agency_key": "myAgency",
-      "path": "/path/to/the/unzipped/gtfs/",
-      "proj": "+proj=lcc +lat_1=46.8 +lat_0=46.8 +lon_0=0 +k_0=0.99987742 +x_0=600000 +y_0=2200000 +a=6378249.2 +b=6356515 +towgs84=-168,-60,320,0,0,0,0 +pm=paris +units=m +no_defs"
-    }
-  ]
-}
-```
-
 ### csvOptions
 
 {Object} Add options to be passed to [`csv-parse`](https://csv.js.org/parse/) with the key `csvOptions`. This is an optional paramenter.
@@ -420,14 +406,10 @@ Most methods accept three arguments: `query`, `projection` and `options`. `proje
 
 #### Query
 
-For example, to get a list of all agencies within 5 miles of a specific point:
+For example, to get a specific agency:
 
     gtfs.getAgencies({
-      within: {
-        lat: 37.7749,
-        lon: -122.4194,
-        radius: 5
-      }
+      agency_key: 'caltrain'
     })
     .then(agencies => {
       // Do something with the array of `agencies`
@@ -485,19 +467,6 @@ Queries agencies and returns a promise. The result of the promise is an array of
 
     // Get all agencies
     gtfs.getAgencies()
-    .then(agencies => {
-
-    });
-
-    // Get all agencies within a a `radius` of the `lat`, `lon` specified.
-    // `radius` is optional and in miles. Default: 25 miles.
-    gtfs.getAgencies({
-      within: {
-        lat: 37.7749,
-        lon: -122.4194,
-        radius: 5
-      }
-    })
     .then(agencies => {
 
     });
@@ -568,20 +537,6 @@ Queries routes and returns a promise. The result of the promise is an array of r
 
     });
 
-    // Get all routes within a radius of the `lat`, `lon` specified.
-    // `radius` is optional and in miles. Default: 1 mile.
-    gtfs.getRoutes({
-      within: {
-        lat: 37.7749,
-        lon: -122.4194,
-        radius: 5
-      }
-    })
-    .then(routes => {
-
-    });
-
-
     // Get routes that serve a specific stop, sorted by `stop_name`.
     gtfs.getRoutes({
       agency_key: 'caltrain',
@@ -636,19 +591,6 @@ Queries stops and returns a promise. The result of the promise is an array of st
       agency_key: 'caltrain',
       route_id: 'Lo-16APR',
       direction_id: 1
-    })
-    .then(stops => {
-
-    });
-
-    // Get all stops within a `radius` of the `lat`, `lon` specified.
-    // `radius` is optional and in miles. Default: 1 mile.
-    gtfs.getStops({
-      within: {
-        lat: 37.7749,
-        lon: -122.4194,
-        radius: 5
-      }
     })
     .then(stops => {
 

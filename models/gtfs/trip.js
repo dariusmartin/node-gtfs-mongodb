@@ -13,24 +13,20 @@ const Trip = mongoose.model('Trip', new mongoose.Schema({
   },
   route_id: {
     type: String,
-    required: true,
-    index: true
+    required: true
   },
   service_id: {
     type: String,
-    required: true,
-    index: true
+    required: true
   },
   trip_id: {
     type: String,
-    required: true,
-    index: true
+    required: true
   },
   trip_headsign: String,
   trip_short_name: String,
   direction_id: {
     type: Number,
-    index: true,
     min: 0,
     max: 1
   },

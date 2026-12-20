@@ -12,16 +12,13 @@ const Timetable = mongoose.model('Timetable', new mongoose.Schema({
     index: true
   },
   timetable_id: {
-    type: String,
-    index: true
+    type: String
   },
   route_id: {
-    type: String,
-    index: true
+    type: String
   },
   direction_id: {
     type: Number,
-    index: true,
     min: 0,
     max: 1
   },
@@ -78,12 +75,10 @@ const Timetable = mongoose.model('Timetable', new mongoose.Schema({
   service_notes: String,
   orientation: String,
   timetable_page_id: {
-    type: String,
-    index: true
+    type: String
   },
   timetable_sequence: {
-    type: Number,
-    index: true
+    type: Number
   },
   direction_name: String,
   include_exceptions: {

@@ -13,8 +13,7 @@ const Route = mongoose.model('Route', new mongoose.Schema({
   },
   route_id: {
     type: String,
-    required: true,
-    index: true
+    required: true
   },
   agency_id: String,
   route_short_name: String,

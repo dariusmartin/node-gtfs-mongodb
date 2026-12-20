@@ -22,7 +22,6 @@ const Transfer = mongoose.model('Transfer', new mongoose.Schema({
   transfer_type: {
     type: Number,
     required: true,
-    index: true,
     min: 0,
     max: 3
   },

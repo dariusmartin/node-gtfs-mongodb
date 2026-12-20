@@ -13,12 +13,10 @@ const Stop = mongoose.model('Stop', new mongoose.Schema({
   },
   stop_id: {
     type: String,
-    required: true,
-    index: true
+    required: true
   },
   stop_code: {
-    type: String,
-    index: true
+    type: String
   },
   stop_name: {
     type: String,
@@ -38,8 +36,7 @@ const Stop = mongoose.model('Stop', new mongoose.Schema({
     max: 180
   },
   loc: {
-    type: [Number],
-    index: '2dsphere'
+    type: [Number]
   },
   zone_id: String,
   stop_url: String,
